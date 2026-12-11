@@ -15,8 +15,8 @@
 | Fase | Status | Entrega |
 |---|---|---|
 | F0 — Planejamento | ✅ Concluída | Problema, escopo, stack, modelo de dados e decisões |
-| F1 — Fundação | ⬜ Próxima | Next.js, Tailwind, Prisma, schema e migração |
-| F2 — Admin e bolão | ⬜ Pendente | Login do admin e configuração do bolão |
+| F1 — Fundação | ✅ Concluída | Next.js, Tailwind, Prisma, schema, migração e seed |
+| F2 — Admin e bolão | ⬜ Próxima | Login do admin e configuração do bolão |
 | F3 — Inscrição e dezenas | ⬜ Pendente | Formulário público e painel agregado |
 | F4 — Pagamento | ⬜ Pendente | PIX, upload e conferência manual |
 | F5 — Fechamento | ⬜ Pendente | Acompanhamento, apostas oficiais e CSV |
@@ -27,9 +27,11 @@
 
 ### 2026-12-11
 
+**Planejamento**
+
 - Levantamento do problema: controle manual de inscrições, dezenas e comprovantes PIX.
 - Definição do escopo do MVP e do que fica fora dele.
-- Escolha da stack: Next.js + TypeScript, Tailwind/shadcn, PostgreSQL + Prisma.
+- Escolha da stack: Next.js + TypeScript, Tailwind/shadcn, Prisma.
 - Decisão: participantes **votam** nas dezenas; o **admin** define as apostas oficiais.
 - Decisão: **um bolão ativo por vez** (histórico arquivado).
 - Decisão: login apenas do admin; participante usa link privado com token.
@@ -37,7 +39,17 @@
 - Limite de dezenas: configurável, padrão 15, máximo 20.
 - Criado o `PLANO.md` com arquitetura, modelo de dados, telas, regras e critérios de aceite.
 - Criado este `ROADMAP.md`.
-- Nenhum código de aplicação escrito ainda.
+
+**F1 — Fundação concluída**
+
+- Node.js 26 e Git instalados via winget (é preciso reabrir o terminal para o `PATH` atualizar).
+- Projeto Next.js 16.5.1 + TypeScript + Tailwind CSS 4 criado.
+- Prisma 7.10.1 configurado com SQLite local e driver adapter `better-sqlite3`.
+- Schema inicial escrito e migração `init` aplicada.
+- Seed com admin (`admin@bolao.local` / `admin123`) e bolão de exemplo funcionando.
+- Página inicial pública e `README.md` escritos.
+- `npm run build` e `npm run lint` passando.
+- Repositório git inicializado (ainda sem commit).
 
 ## Fases
 
@@ -53,29 +65,30 @@
 - [x] Criar `PLANO.md`.
 - [x] Criar `ROADMAP.md`.
 
-### F1 — Fundação
+### F1 — Fundação ✅
 
-- [ ] Criar projeto Next.js + TypeScript.
-- [ ] Configurar Tailwind CSS e shadcn/ui.
-- [ ] Configurar lint/format (ESLint + Prettier).
-- [ ] Configurar PostgreSQL local (Docker) e `.env.example`.
-- [ ] Inicializar Prisma e escrever o schema inicial.
-- [ ] Rodar a primeira migração.
-- [ ] Criar seed com admin e bolão de exemplo.
-- [ ] Estrutura base de pastas (`app`, `components`, `lib`, `server`).
-- [ ] Layout base + página inicial pública.
-- [ ] `README.md` com instruções de execução.
+- [x] Criar projeto Next.js + TypeScript (Next 16.5.1).
+- [x] Configurar Tailwind CSS 4 (via Turbopack).
+- [ ] Configurar shadcn/ui — adiado para a F2, junto com os primeiros componentes de formulário.
+- [x] Configurar ESLint. Prettier adiado.
+- [x] Configurar SQLite local e `.env.example` (PostgreSQL fica para o deploy).
+- [x] Inicializar Prisma 7 e escrever o schema inicial.
+- [x] Rodar a primeira migração.
+- [x] Criar seed com admin e bolão de exemplo.
+- [x] Estrutura base de pastas (`app`, `lib`, `server`, `prisma`, `uploads`).
+- [x] Layout base + página inicial pública.
+- [x] `README.md` com instruções de execução.
 
-**Pronto quando:** `npm run dev` sobe a aplicação e o banco responde com o schema migrado.
+**Pronto quando:** a aplicação builda e o banco responde com o schema migrado. ✅
 
 ### F2 — Admin e bolão
 
-- [ ] Autenticação do admin (sessão + Argon2).
-- [ ] Middleware/proteção das rotas `/admin/*`.
-- [ ] Formulário de configuração do bolão (título, concurso, data, valor, limites, PIX/QR, regras).
-- [ ] Upload do QR Code PIX.
+- [ ] Autenticação do admin (sessão + hash de senha).
+- [ ] Proteção das rotas `/admin/*` e das server actions.
+- [ ] Formulário de configuração do bolão (título, concurso, data, valor, limites, PIX, regras).
 - [ ] Abrir e fechar inscrições.
 - [ ] Logout e troca de senha.
+- [ ] Componentes de UI base (shadcn/ui ou equivalentes).
 
 **Pronto quando:** o admin entra, configura o bolão e abre as inscrições.
 
@@ -95,6 +108,7 @@
 ### F4 — Pagamento e comprovante
 
 - [ ] Página PIX com valor calculado no servidor, QR Code e copia-e-cola.
+- [ ] Upload do QR Code PIX pelo admin.
 - [ ] Upload de comprovante (JPG/PNG/PDF, limite de tamanho, magic bytes).
 - [ ] Armazenamento privado fora de `public/`.
 - [ ] Download/preview autenticado do comprovante.
@@ -155,13 +169,15 @@
 
 | Data | Decisão |
 |---|---|
-| 2026-12-11 | Stack: Next.js + TypeScript, Tailwind/shadcn, PostgreSQL + Prisma |
+| 2026-12-11 | Stack: Next.js 16 + TypeScript, Tailwind 4, Prisma 7 |
 | 2026-12-11 | Participante vota nas dezenas; admin define as apostas oficiais |
 | 2026-12-11 | Um bolão ativo por vez |
 | 2026-12-11 | Login apenas do admin; participante acessa por token |
 | 2026-12-11 | PIX estático + comprovante + conferência manual |
 | 2026-12-11 | Limite de dezenas configurável (padrão 15, máximo 20) |
 | 2026-12-11 | Desenvolvimento local primeiro |
+| 2026-12-11 | SQLite local no desenvolvimento; PostgreSQL em produção |
+| 2026-12-11 | Prisma 7 com driver adapter `better-sqlite3` |
 
 ## Pontos em aberto
 
@@ -173,4 +189,4 @@
 
 ## Próxima tarefa
 
-**F1:** criar o projeto Next.js e configurar Prisma com o schema inicial.
+**F2:** autenticação do admin, proteção de rotas e configuração do bolão.

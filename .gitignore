@@ -41,7 +41,7 @@ yarn-error.log*
 next-env.d.ts
 
 # projeto bolão
-/uploads/
+/uploads/*
 !/uploads/.gitkeep
 /lib/generated/
 *.db

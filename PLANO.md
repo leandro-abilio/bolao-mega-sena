@@ -23,8 +23,8 @@ Uma aplicação web onde:
 
 | Tema | Decisão |
 |---|---|
-| Stack | Next.js + TypeScript (App Router), Tailwind + shadcn/ui |
-| Banco | PostgreSQL + Prisma (SQLite aceitável no início) |
+| Stack | Next.js 16 + TypeScript (App Router), Tailwind 4 + shadcn/ui (a partir da F2) |
+| Banco | Prisma 7 + SQLite local (PostgreSQL em produção) |
 | Dezenas | O participante vota; o **admin** decide as apostas oficiais no painel |
 | Limite de dezenas | Configurável por bolão: padrão 15, máximo 20 (regra da Mega Sena) |
 | Escopo | **Um bolão ativo por vez** (histórico arquivado, sem complicar o MVP) |
@@ -183,4 +183,4 @@ projeto_bolao_mega_sena/
 
 ## 14. Próximo passo
 
-Criar o esqueleto do projeto (Next.js + TypeScript + Tailwind + Prisma), com o schema inicial e a tela de login do admin, e evoluir fase por fase.
+F2: autenticação do admin, proteção das rotas `/admin/*` e configuração do bolão. A fundação (Next.js, Prisma, schema, migração, seed e página inicial) já está concluída.
