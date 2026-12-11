@@ -1,0 +1,131 @@
+// Schema do Bolão Mega Sena
+// Documentação: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// Administrador do sistema (único perfil que faz login).
+model AdminUser {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+
+  reviewedEntries Entry[]    @relation("ReviewedBy")
+  auditLogs       AuditLog[]
+}
+
+// O bolão ativo (um por vez no MVP; o histórico fica arquivado).
+model Pool {
+  id                  String    @id @default(cuid())
+  title               String
+  contestNumber       Int?
+  drawDate            DateTime?
+  sharePriceCents     Int
+  maxParticipants     Int?
+  minNumbers          Int       @default(6)
+  maxNumbers          Int       @default(15)
+  pixKey              String?
+  pixQrCodePath       String?
+  pixCopyPaste        String?
+  rules               String?
+  status              String    @default("DRAFT") // DRAFT | OPEN | CLOSED | FINISHED
+  officialDrawNumbers String?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  entries      Entry[]
+  officialBets OfficialBet[]
+}
+
+// Inscrição de um participante. O acesso público usa accessToken.
+model Entry {
+  id              String    @id @default(cuid())
+  poolId          String
+  fullName        String
+  contact         String?
+  accessToken     String    @unique
+  shares          Int       @default(1)
+  status          String    @default("PENDING_PAYMENT") // PENDING_PAYMENT | RECEIPT_SUBMITTED | CONFIRMED | REJECTED | CANCELLED
+  rejectionReason String?
+  createdAt       DateTime  @default(now())
+  reviewedAt      DateTime?
+  reviewedById    String?
+
+  pool       Pool           @relation(fields: [poolId], references: [id], onDelete: Cascade)
+  reviewedBy AdminUser?     @relation("ReviewedBy", fields: [reviewedById], references: [id], onDelete: SetNull)
+  numbers    EntryNumber[]
+  receipts   Receipt[]
+
+  @@index([poolId, status])
+}
+
+// Dezenas escolhidas por uma inscrição (1 a 60, sem repetição).
+model EntryNumber {
+  entryId String
+  number  Int
+
+  entry Entry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+
+  @@id([entryId, number])
+  @@index([number])
+}
+
+// Comprovantes PIX enviados pelo participante (histórico de reenvios).
+model Receipt {
+  id         String   @id @default(cuid())
+  entryId    String
+  filePath   String
+  mimeType   String
+  sizeBytes  Int
+  uploadedAt DateTime @default(now())
+
+  entry Entry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+
+  @@index([entryId])
+}
+
+// Apostas oficiais montadas pelo admin após o fechamento.
+model OfficialBet {
+  id         String   @id @default(cuid())
+  poolId     String
+  label      String?
+  priceCents Int?
+  createdAt  DateTime @default(now())
+
+  pool    Pool                @relation(fields: [poolId], references: [id], onDelete: Cascade)
+  numbers OfficialBetNumber[]
+
+  @@index([poolId])
+}
+
+model OfficialBetNumber {
+  betId  String
+  number Int
+
+  bet OfficialBet @relation(fields: [betId], references: [id], onDelete: Cascade)
+
+  @@id([betId, number])
+}
+
+// Trilha de auditoria das ações administrativas.
+model AuditLog {
+  id        String   @id @default(cuid())
+  adminId   String?
+  entity    String
+  entityId  String
+  action    String
+  details   String? // JSON serializado (SQLite não tem tipo JSON nativo)
+  createdAt DateTime @default(now())
+
+  admin AdminUser? @relation(fields: [adminId], references: [id], onDelete: SetNull)
+
+  @@index([entity, entityId])
+}

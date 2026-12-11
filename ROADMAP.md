@@ -1,0 +1,176 @@
+# ROADMAP — Bolão Mega Sena
+
+> Documento vivo: registra o que já foi feito, o que está em andamento e o que falta.
+> Detalhes técnicos e regras ficam no [PLANO.md](./PLANO.md).
+
+## Legenda
+
+- `[x]` concluído
+- `[ ]` pendente
+- `🚧` em andamento
+- `🧊` backlog / fora do MVP
+
+## Status atual
+
+| Fase | Status | Entrega |
+|---|---|---|
+| F0 — Planejamento | ✅ Concluída | Problema, escopo, stack, modelo de dados e decisões |
+| F1 — Fundação | ⬜ Próxima | Next.js, Tailwind, Prisma, schema e migração |
+| F2 — Admin e bolão | ⬜ Pendente | Login do admin e configuração do bolão |
+| F3 — Inscrição e dezenas | ⬜ Pendente | Formulário público e painel agregado |
+| F4 — Pagamento | ⬜ Pendente | PIX, upload e conferência manual |
+| F5 — Fechamento | ⬜ Pendente | Acompanhamento, apostas oficiais e CSV |
+| F6 — Qualidade | ⬜ Pendente | Testes, seed, README e revisão |
+| F7 — Deploy | 🧊 Backlog | Publicação em produção |
+
+## Histórico do projeto
+
+### 2026-12-11
+
+- Levantamento do problema: controle manual de inscrições, dezenas e comprovantes PIX.
+- Definição do escopo do MVP e do que fica fora dele.
+- Escolha da stack: Next.js + TypeScript, Tailwind/shadcn, PostgreSQL + Prisma.
+- Decisão: participantes **votam** nas dezenas; o **admin** define as apostas oficiais.
+- Decisão: **um bolão ativo por vez** (histórico arquivado).
+- Decisão: login apenas do admin; participante usa link privado com token.
+- Decisão: PIX estático + envio de comprovante + conferência manual.
+- Limite de dezenas: configurável, padrão 15, máximo 20.
+- Criado o `PLANO.md` com arquitetura, modelo de dados, telas, regras e critérios de aceite.
+- Criado este `ROADMAP.md`.
+- Nenhum código de aplicação escrito ainda.
+
+## Fases
+
+### F0 — Planejamento ✅
+
+- [x] Definir problema e público.
+- [x] Definir escopo do MVP.
+- [x] Escolher stack.
+- [x] Definir papel das dezenas.
+- [x] Definir modelo de dados inicial.
+- [x] Definir telas e fluxos.
+- [x] Definir regras de segurança/LGPD.
+- [x] Criar `PLANO.md`.
+- [x] Criar `ROADMAP.md`.
+
+### F1 — Fundação
+
+- [ ] Criar projeto Next.js + TypeScript.
+- [ ] Configurar Tailwind CSS e shadcn/ui.
+- [ ] Configurar lint/format (ESLint + Prettier).
+- [ ] Configurar PostgreSQL local (Docker) e `.env.example`.
+- [ ] Inicializar Prisma e escrever o schema inicial.
+- [ ] Rodar a primeira migração.
+- [ ] Criar seed com admin e bolão de exemplo.
+- [ ] Estrutura base de pastas (`app`, `components`, `lib`, `server`).
+- [ ] Layout base + página inicial pública.
+- [ ] `README.md` com instruções de execução.
+
+**Pronto quando:** `npm run dev` sobe a aplicação e o banco responde com o schema migrado.
+
+### F2 — Admin e bolão
+
+- [ ] Autenticação do admin (sessão + Argon2).
+- [ ] Middleware/proteção das rotas `/admin/*`.
+- [ ] Formulário de configuração do bolão (título, concurso, data, valor, limites, PIX/QR, regras).
+- [ ] Upload do QR Code PIX.
+- [ ] Abrir e fechar inscrições.
+- [ ] Logout e troca de senha.
+
+**Pronto quando:** o admin entra, configura o bolão e abre as inscrições.
+
+### F3 — Inscrição e dezenas
+
+- [ ] Formulário público com nome completo e contato opcional.
+- [ ] Grade de 60 dezenas com limite configurável e contador.
+- [ ] Validação no servidor (Zod): nome, dezenas únicas, faixa 1–60, mínimo/máximo, prazo e limite.
+- [ ] Consentimento LGPD.
+- [ ] Criação da inscrição + token de acesso.
+- [ ] Página de sucesso/pagamento após envio.
+- [ ] Painel do admin: total de inscritos, ranking e mapa de calor.
+- [ ] Filtro do painel: todos × somente confirmados.
+
+**Pronto quando:** uma inscrição válida aparece no painel com as dezenas corretas e entradas inválidas são bloqueadas.
+
+### F4 — Pagamento e comprovante
+
+- [ ] Página PIX com valor calculado no servidor, QR Code e copia-e-cola.
+- [ ] Upload de comprovante (JPG/PNG/PDF, limite de tamanho, magic bytes).
+- [ ] Armazenamento privado fora de `public/`.
+- [ ] Download/preview autenticado do comprovante.
+- [ ] Lista de inscrições no admin com filtros por status.
+- [ ] Aprovar/rejeitar com motivo e registro em `audit_logs`.
+- [ ] Reenvio após rejeição.
+- [ ] Página de acompanhamento do participante via token.
+
+**Pronto quando:** o participante envia, o admin confere, aprova/rejeita e o status aparece para o participante.
+
+### F5 — Fechamento e resultados
+
+- [ ] Fechamento do bolão.
+- [ ] Registro das apostas oficiais pelo admin.
+- [ ] Exportação CSV das inscrições confirmadas.
+- [ ] Visão consolidada do bolão (arrecadado, confirmados, pendentes).
+- [ ] (Opcional) Registro do resultado oficial e conferência de acertos.
+- [ ] Arquivamento do bolão encerrado.
+
+**Pronto quando:** o admin encerra o bolão, registra as apostas e exporta a lista final.
+
+### F6 — Qualidade e documentação
+
+- [ ] Testes unitários das validações e regras de status.
+- [ ] Teste de integração do fluxo inscrição → upload → aprovação.
+- [ ] Teste E2E do caminho feliz (Playwright).
+- [ ] Testes de acesso indevido por token (troca e força bruta).
+- [ ] Rate limit e honeypot/Turnstile no formulário público.
+- [ ] Seed completo para demonstração.
+- [ ] README com screenshots e fluxo de uso.
+- [ ] Revisão final de UX e mensagens de erro.
+
+**Pronto quando:** os testes passam e o projeto pode ser clonado e rodado seguindo o README.
+
+### F7 — Deploy (backlog)
+
+- [ ] Escolher destino (Vercel + Supabase ou VPS com Docker).
+- [ ] Banco de produção e storage privado.
+- [ ] Variáveis de ambiente e segredos.
+- [ ] Backup e retenção de comprovantes.
+- [ ] Domínio e HTTPS.
+- [ ] Monitoramento básico de erros.
+
+## Backlog pós-MVP
+
+- `🧊` Conciliação automática de PIX / gateway.
+- `🧊` Código PIX individual por inscrição com valor e identificador.
+- `🧊` Múltiplas cotas por participante.
+- `🧊` Divisão de prêmios entre participantes.
+- `🧊` Notificações por e-mail/WhatsApp.
+- `🧊` Integração com resultados oficiais.
+- `🧊` Múltiplos admins e permissões.
+- `🧊` Múltiplos bolões simultâneos.
+- `🧊` App mobile / PWA.
+- `🧊` Relatórios e gráficos históricos.
+
+## Decisões registradas
+
+| Data | Decisão |
+|---|---|
+| 2026-12-11 | Stack: Next.js + TypeScript, Tailwind/shadcn, PostgreSQL + Prisma |
+| 2026-12-11 | Participante vota nas dezenas; admin define as apostas oficiais |
+| 2026-12-11 | Um bolão ativo por vez |
+| 2026-12-11 | Login apenas do admin; participante acessa por token |
+| 2026-12-11 | PIX estático + comprovante + conferência manual |
+| 2026-12-11 | Limite de dezenas configurável (padrão 15, máximo 20) |
+| 2026-12-11 | Desenvolvimento local primeiro |
+
+## Pontos em aberto
+
+- [ ] Mínimo de dezenas por inscrição: 6 (mínimo de uma aposta) ou livre a partir de 1?
+- [ ] Participante pode comprar mais de uma cota no MVP?
+- [ ] Valor da cota é fixo ou varia conforme a quantidade de dezenas?
+- [ ] Critério de encerramento: data do sorteio, data/hora definida pelo admin ou vagas esgotadas?
+- [ ] O sistema deve conferir o resultado oficial da Mega Sena ou só registrar as apostas?
+
+## Próxima tarefa
+
+**F1:** criar o projeto Next.js e configurar Prisma com o schema inicial.
