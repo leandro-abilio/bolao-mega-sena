@@ -44,11 +44,17 @@ npm run dev
 
 Acesse [http://localhost:3000](http://localhost:3000).
 
+## Fluxo do participante
+
+- `/inscricao` — escolher as dezenas e se inscrever (com o bolão aberto)
+- `/inscricao/[token]` — link privado com dezenas, status e dados do PIX
+
 ## Área do admin
 
 - `/admin/login` — entrar
 - `/admin` — visão geral do bolão ativo
 - `/admin/bolao` — configuração do bolão e abrir/fechar inscrições
+- `/admin/dezenas` — mapa de calor, Top 10 e filtro por confirmados
 
 O seed cria o admin:
 
@@ -92,6 +98,7 @@ uploads/             Comprovantes em desenvolvimento (não versionado)
 
 - O participante **vota** nas dezenas; o admin define as apostas oficiais.
 - Um bolão ativo por vez no MVP.
+- Inscrições aceitas enquanto o bolão estiver aberto e antes da data do sorteio.
 - Participante não tem login: acessa a inscrição por um link com token.
 - PIX estático + comprovante + conferência manual do admin.
 - Sessão do admin em cookie HttpOnly assinado por HMAC; senha com bcrypt.

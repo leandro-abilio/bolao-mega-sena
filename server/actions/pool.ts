@@ -8,6 +8,7 @@ import { parseDateInput } from "@/lib/date";
 import { parseBRLToCents } from "@/lib/money";
 import { requireAdmin } from "@/server/auth";
 import { prisma } from "@/server/db";
+import { saveUpload } from "@/server/storage";
 
 const optionalInt = z.preprocess(
   (value) =>
@@ -64,6 +65,27 @@ export async function savePoolAction(
     return { fieldErrors: { sharePrice: ["Valor inválido."] } };
   }
 
+  let pixQrCodePath: string | undefined;
+  const qrCodeFile = formData.get("pixQrCode");
+
+  if (qrCodeFile instanceof File && qrCodeFile.size > 0) {
+    try {
+      const saved = await saveUpload(qrCodeFile, "pix", {
+        maxBytes: 2 * 1024 * 1024,
+        allowed: ["image/jpeg", "image/png"],
+      });
+      pixQrCodePath = saved.path;
+    } catch (error) {
+      return {
+        fieldErrors: {
+          pixQrCode: [
+            error instanceof Error ? error.message : "Falha no upload do QR Code.",
+          ],
+        },
+      };
+    }
+  }
+
   const payload = {
     title: data.title,
     contestNumber: data.contestNumber ?? null,
@@ -75,6 +97,7 @@ export async function savePoolAction(
     rules: data.rules || null,
     pixKey: data.pixKey || null,
     pixCopyPaste: data.pixCopyPaste || null,
+    ...(pixQrCodePath ? { pixQrCodePath } : {}),
   };
 
   const current = await prisma.pool.findFirst({

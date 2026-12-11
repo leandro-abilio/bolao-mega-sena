@@ -51,6 +51,18 @@ async function AdminChrome({ children }: { children: ReactNode }) {
             >
               Bolão
             </Link>
+            <Link
+              href="/admin/dezenas"
+              className="rounded-lg px-3 py-2 text-zinc-600 transition hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
+            >
+              Dezenas
+            </Link>
+            <Link
+              href="/admin/participantes"
+              className="rounded-lg px-3 py-2 text-zinc-600 transition hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
+            >
+              Participantes
+            </Link>
             <form action={logoutAction}>
               <button
                 type="submit"

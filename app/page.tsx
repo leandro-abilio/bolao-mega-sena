@@ -76,16 +76,18 @@ export default function Home() {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-3 text-sm text-zinc-500 dark:text-zinc-500">
-          <p>
-            Em construção. Próxima etapa: inscrição do participante e envio de
-            comprovante.
-          </p>
+        <div className="mt-10 flex flex-wrap items-center gap-3">
+          <Link
+            href="/inscricao"
+            className="inline-flex h-11 items-center rounded-full bg-emerald-600 px-5 text-sm font-medium text-white transition hover:bg-emerald-700 dark:bg-emerald-500 dark:text-emerald-950 dark:hover:bg-emerald-400"
+          >
+            Participar do bolão →
+          </Link>
           <Link
             href="/admin"
-            className="font-medium text-zinc-700 underline-offset-4 hover:underline dark:text-zinc-300"
+            className="inline-flex h-11 items-center rounded-full border border-zinc-300 bg-white px-5 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
           >
-            Área do admin →
+            Área do admin
           </Link>
         </div>
       </div>

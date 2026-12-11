@@ -17,9 +17,9 @@
 | F0 — Planejamento | ✅ Concluída | Problema, escopo, stack, modelo de dados e decisões |
 | F1 — Fundação | ✅ Concluída | Next.js, Tailwind, Prisma, schema, migração e seed |
 | F2 — Admin e bolão | ✅ Concluída | Login do admin, proteção de rotas e configuração do bolão |
-| F3 — Inscrição e dezenas | ⬜ Próxima | Formulário público e painel agregado |
-| F4 — Pagamento | ⬜ Pendente | PIX, upload e conferência manual |
-| F5 — Fechamento | ⬜ Pendente | Acompanhamento, apostas oficiais e CSV |
+| F3 — Inscrição e dezenas | ✅ Concluída | Formulário público e painel agregado |
+| F4 — Pagamento | ✅ Concluída | PIX, upload e conferência manual |
+| F5 — Fechamento | ⬜ Próxima | Acompanhamento, apostas oficiais e CSV |
 | F6 — Qualidade | ⬜ Pendente | Testes, seed, README e revisão |
 | F7 — Deploy | 🧊 Backlog | Publicação em produção |
 
@@ -63,6 +63,28 @@
 - Fluxo validado manualmente no navegador: login, edição do bolão, logout e redirecionamento.
 - `npm run build` e `npm run lint` passando.
 
+**F3 — Inscrição e dezenas concluída**
+
+- Formulário público em `/inscricao` com grade de 60 dezenas, contador, limite configurável e consentimento LGPD.
+- Server action valida nome, dezenas únicas (1–60), mínimo/máximo do bolão, prazo, status e limite de participantes.
+- Inscrição criada com token privado (`accessToken`) e redirecionamento para `/inscricao/[token]`.
+- Página do participante com dezenas escolhidas, status e dados PIX cadastrados pelo admin.
+- Painel `/admin/dezenas` com mapa de calor, Top 10 e filtro todos × confirmados.
+- Teste manual: inscrição enviada, token gerado, painel contabilizando as 6 dezenas e filtro de confirmados funcionando.
+- `npm run build` e `npm run lint` passando.
+
+**F4 — Pagamento e comprovante concluída**
+
+- Upload do QR Code PIX pelo admin, exibido ao participante junto com chave e copia-e-cola.
+- Upload de comprovante pelo participante (JPG/PNG/PDF, até 5 MB) com validação de magic bytes e armazenamento privado em `uploads/`.
+- Página do participante mostra valor da cota, QR, status, histórico de envios e motivo de rejeição.
+- Lista de participantes no admin com filtros por status e detalhe com prévia dos comprovantes.
+- Aprovação/rejeição manual com motivo, registro em `audit_logs` e atualização do status.
+- Rotas privadas para servir o QR e os comprovantes; o comprovante exige sessão do admin (testado 401 sem cookie).
+- Testes via HTTP: QR 200, comprovante 401/200 conforme sessão, páginas pública e do admin renderizando os dados.
+- Teste da camada de storage: salvar/ler PNG, rejeitar formato inválido e bloquear path traversal.
+- `npm run build` e `npm run lint` passando.
+
 ## Fases
 
 ### F0 — Planejamento ✅
@@ -104,32 +126,32 @@
 
 **Pronto quando:** o admin entra, configura o bolão e abre as inscrições. ✅
 
-### F3 — Inscrição e dezenas
+### F3 — Inscrição e dezenas ✅
 
-- [ ] Formulário público com nome completo e contato opcional.
-- [ ] Grade de 60 dezenas com limite configurável e contador.
-- [ ] Validação no servidor (Zod): nome, dezenas únicas, faixa 1–60, mínimo/máximo, prazo e limite.
-- [ ] Consentimento LGPD.
-- [ ] Criação da inscrição + token de acesso.
-- [ ] Página de sucesso/pagamento após envio.
-- [ ] Painel do admin: total de inscritos, ranking e mapa de calor.
-- [ ] Filtro do painel: todos × somente confirmados.
+- [x] Formulário público com nome completo e contato opcional.
+- [x] Grade de 60 dezenas com limite configurável e contador.
+- [x] Validação no servidor (Zod): nome, dezenas únicas, faixa 1–60, mínimo/máximo, prazo e limite.
+- [x] Consentimento LGPD (registrado em `consentAt`).
+- [x] Criação da inscrição + token de acesso.
+- [x] Página de sucesso/pagamento após envio.
+- [x] Painel do admin: total de inscritos, ranking e mapa de calor.
+- [x] Filtro do painel: todos × somente confirmados.
 
-**Pronto quando:** uma inscrição válida aparece no painel com as dezenas corretas e entradas inválidas são bloqueadas.
+**Pronto quando:** uma inscrição válida aparece no painel com as dezenas corretas e entradas inválidas são bloqueadas. ✅
 
-### F4 — Pagamento e comprovante
+### F4 — Pagamento e comprovante ✅
 
-- [ ] Página PIX com valor calculado no servidor, QR Code e copia-e-cola.
-- [ ] Upload do QR Code PIX pelo admin.
-- [ ] Upload de comprovante (JPG/PNG/PDF, limite de tamanho, magic bytes).
-- [ ] Armazenamento privado fora de `public/`.
-- [ ] Download/preview autenticado do comprovante.
-- [ ] Lista de inscrições no admin com filtros por status.
-- [ ] Aprovar/rejeitar com motivo e registro em `audit_logs`.
-- [ ] Reenvio após rejeição.
-- [ ] Página de acompanhamento do participante via token.
+- [x] Página PIX com valor calculado no servidor, QR Code e copia-e-cola.
+- [x] Upload do QR Code PIX pelo admin.
+- [x] Upload de comprovante (JPG/PNG/PDF, limite de tamanho, magic bytes).
+- [x] Armazenamento privado fora de `public/`.
+- [x] Download/preview autenticado do comprovante.
+- [x] Lista de inscrições no admin com filtros por status.
+- [x] Aprovar/rejeitar com motivo e registro em `audit_logs`.
+- [x] Reenvio após rejeição.
+- [x] Página de acompanhamento do participante via token.
 
-**Pronto quando:** o participante envia, o admin confere, aprova/rejeita e o status aparece para o participante.
+**Pronto quando:** o participante envia, o admin confere, aprova/rejeita e o status aparece para o participante. ✅
 
 ### F5 — Fechamento e resultados
 
@@ -203,4 +225,4 @@
 
 ## Próxima tarefa
 
-**F3:** formulário público de inscrição com nome, dezenas e token de acesso, além do painel agregado de dezenas.
+**F5:** fechamento do bolão, registro das apostas oficiais, visão consolidada e exportação CSV.

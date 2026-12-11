@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useActionState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Textarea } from "@/components/ui/form";
@@ -19,7 +20,13 @@ export type PoolFormValues = {
   pixCopyPaste: string;
 };
 
-export function PoolForm({ initialValues }: { initialValues: PoolFormValues }) {
+export function PoolForm({
+  initialValues,
+  pixQrCodeUrl,
+}: {
+  initialValues: PoolFormValues;
+  pixQrCodeUrl: string | null;
+}) {
   const [state, action, pending] = useActionState<FormState, FormData>(
     savePoolAction,
     {},
@@ -193,6 +200,37 @@ export function PoolForm({ initialValues }: { initialValues: PoolFormValues }) {
               className="min-h-20 font-mono text-xs"
               placeholder="00020126..."
             />
+          </Field>
+
+          <Field
+            label="QR Code PIX (imagem)"
+            htmlFor="pixQrCode"
+            error={errors?.pixQrCode?.[0]}
+            hint="JPG ou PNG, até 2 MB. O QR aparece na página de pagamento do participante."
+          >
+            <div className="flex flex-wrap items-center gap-4">
+              {pixQrCodeUrl ? (
+                <Image
+                  src={pixQrCodeUrl}
+                  alt="QR Code PIX atual"
+                  width={128}
+                  height={128}
+                  unoptimized
+                  className="rounded-lg border border-zinc-200 bg-white p-2 dark:border-zinc-700"
+                />
+              ) : (
+                <div className="flex h-32 w-32 items-center justify-center rounded-lg border border-dashed border-zinc-300 p-3 text-center text-xs text-zinc-500 dark:border-zinc-700">
+                  Nenhum QR cadastrado
+                </div>
+              )}
+              <input
+                id="pixQrCode"
+                name="pixQrCode"
+                type="file"
+                accept="image/jpeg,image/png"
+                className="block w-full max-w-xs text-sm text-zinc-600 file:mr-3 file:rounded-lg file:border-0 file:bg-zinc-100 file:px-3 file:py-2 file:text-sm file:font-medium hover:file:bg-zinc-200 dark:text-zinc-400 dark:file:bg-zinc-800 dark:file:text-zinc-200"
+              />
+            </div>
           </Field>
         </div>
       </section>

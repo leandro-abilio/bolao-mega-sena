@@ -58,7 +58,14 @@ export default async function PoolPage() {
         </section>
       ) : null}
 
-      <PoolForm initialValues={toInitialValues(pool)} />
+      <PoolForm
+        initialValues={toInitialValues(pool)}
+        pixQrCodeUrl={
+          pool?.pixQrCodePath
+            ? `/api/pix-qr?v=${pool.updatedAt.getTime()}`
+            : null
+        }
+      />
     </div>
   );
 }
