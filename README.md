@@ -8,7 +8,7 @@ para conferência manual.
 
 - [Next.js 16](https://nextjs.org) + TypeScript (App Router)
 - Tailwind CSS 4
-- Prisma 7 + SQLite (Postgres em produção, quando necessário)
+- Prisma 7 + SQLite (PostgreSQL em produção, quando necessário)
 - Zod, bcryptjs
 
 ## Requisitos
@@ -29,19 +29,26 @@ npm install
 copy .env.example .env    # Windows (PowerShell)
 # cp .env.example .env    # Linux/macOS
 
-# 3. Crie o banco e aplique as migrações
+# 3. Gere um segredo para a sessão do admin e cole em SESSION_SECRET no .env
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+
+# 4. Crie o banco e aplique as migrações
 npm run db:migrate
 
-# 4. Popule com o admin e um bolão de exemplo
+# 5. Popule com o admin e um bolão de exemplo
 npm run db:seed
 
-# 5. Suba o servidor de desenvolvimento
+# 6. Suba o servidor de desenvolvimento
 npm run dev
 ```
 
 Acesse [http://localhost:3000](http://localhost:3000).
 
-## Admin de exemplo
+## Área do admin
+
+- `/admin/login` — entrar
+- `/admin` — visão geral do bolão ativo
+- `/admin/bolao` — configuração do bolão e abrir/fechar inscrições
 
 O seed cria o admin:
 
@@ -67,10 +74,12 @@ Troque a senha antes de qualquer uso real.
 
 ```
 app/                 Rotas e páginas (App Router)
+  admin/             Login + painel protegido do admin
 components/          Componentes de UI compartilhados
-lib/                 Constantes, dinheiro, utilitários e cliente Prisma gerado
-server/              Acesso ao banco e storage (código server-only)
+lib/                 Constantes, dinheiro, datas, utilitários e cliente Prisma gerado
+server/              Acesso ao banco, sessão e server actions (código server-only)
 prisma/              Schema, migrações e seed
+prisma7.config.ts    Configuração do Prisma 7 (schema, migrations e seed)
 uploads/             Comprovantes em desenvolvimento (não versionado)
 ```
 
@@ -85,3 +94,4 @@ uploads/             Comprovantes em desenvolvimento (não versionado)
 - Um bolão ativo por vez no MVP.
 - Participante não tem login: acessa a inscrição por um link com token.
 - PIX estático + comprovante + conferência manual do admin.
+- Sessão do admin em cookie HttpOnly assinado por HMAC; senha com bcrypt.

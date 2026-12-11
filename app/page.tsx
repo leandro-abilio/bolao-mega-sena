@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const HIGHLIGHTED = new Set([4, 13, 22, 33, 41, 48, 58]);
 const NUMBERS = Array.from({ length: 60 }, (_, index) => index + 1);
 
@@ -74,10 +76,18 @@ export default function Home() {
           ))}
         </div>
 
-        <p className="mt-10 text-sm text-zinc-500 dark:text-zinc-500">
-          Em construção. Próxima etapa: painel do administrador e inscrição do
-          participante.
-        </p>
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-3 text-sm text-zinc-500 dark:text-zinc-500">
+          <p>
+            Em construção. Próxima etapa: inscrição do participante e envio de
+            comprovante.
+          </p>
+          <Link
+            href="/admin"
+            className="font-medium text-zinc-700 underline-offset-4 hover:underline dark:text-zinc-300"
+          >
+            Área do admin →
+          </Link>
+        </div>
       </div>
     </main>
   );

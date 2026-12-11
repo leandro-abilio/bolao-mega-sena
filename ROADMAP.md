@@ -16,8 +16,8 @@
 |---|---|---|
 | F0 — Planejamento | ✅ Concluída | Problema, escopo, stack, modelo de dados e decisões |
 | F1 — Fundação | ✅ Concluída | Next.js, Tailwind, Prisma, schema, migração e seed |
-| F2 — Admin e bolão | ⬜ Próxima | Login do admin e configuração do bolão |
-| F3 — Inscrição e dezenas | ⬜ Pendente | Formulário público e painel agregado |
+| F2 — Admin e bolão | ✅ Concluída | Login do admin, proteção de rotas e configuração do bolão |
+| F3 — Inscrição e dezenas | ⬜ Próxima | Formulário público e painel agregado |
 | F4 — Pagamento | ⬜ Pendente | PIX, upload e conferência manual |
 | F5 — Fechamento | ⬜ Pendente | Acompanhamento, apostas oficiais e CSV |
 | F6 — Qualidade | ⬜ Pendente | Testes, seed, README e revisão |
@@ -42,14 +42,26 @@
 
 **F1 — Fundação concluída**
 
-- Node.js 26 e Git instalados via winget (é preciso reabrir o terminal para o `PATH` atualizar).
+- Node.js 26 e Git instalados via winget.
 - Projeto Next.js 16.5.1 + TypeScript + Tailwind CSS 4 criado.
 - Prisma 7.10.1 configurado com SQLite local e driver adapter `better-sqlite3`.
 - Schema inicial escrito e migração `init` aplicada.
 - Seed com admin (`admin@bolao.local` / `admin123`) e bolão de exemplo funcionando.
 - Página inicial pública e `README.md` escritos.
 - `npm run build` e `npm run lint` passando.
-- Repositório git inicializado (ainda sem commit).
+- Repositório git inicializado e commit inicial registrado.
+
+**F2 — Admin e bolão concluída**
+
+- Sessão do admin com cookie HttpOnly assinado por HMAC e senha com bcrypt.
+- Login e logout implementados; rotas `/admin/*` protegidas no layout e nas server actions.
+- Leitura da sessão com `use cache: private` (exigência do Cache Components do Next 16).
+- Dashboard com resumo do bolão: inscritos, pagos, comprovantes para conferir e aguardando PIX.
+- Página `/admin/bolao` para configurar título, concurso, data, cota, limites de dezenas, PIX e regras.
+- Abrir e fechar inscrições pelo painel.
+- Componentes próprios de UI com Tailwind (`Button`, `Input`, `Textarea`, `Field`); shadcn/ui não foi adotado.
+- Fluxo validado manualmente no navegador: login, edição do bolão, logout e redirecionamento.
+- `npm run build` e `npm run lint` passando.
 
 ## Fases
 
@@ -69,7 +81,6 @@
 
 - [x] Criar projeto Next.js + TypeScript (Next 16.5.1).
 - [x] Configurar Tailwind CSS 4 (via Turbopack).
-- [ ] Configurar shadcn/ui — adiado para a F2, junto com os primeiros componentes de formulário.
 - [x] Configurar ESLint. Prettier adiado.
 - [x] Configurar SQLite local e `.env.example` (PostgreSQL fica para o deploy).
 - [x] Inicializar Prisma 7 e escrever o schema inicial.
@@ -81,16 +92,17 @@
 
 **Pronto quando:** a aplicação builda e o banco responde com o schema migrado. ✅
 
-### F2 — Admin e bolão
+### F2 — Admin e bolão ✅
 
-- [ ] Autenticação do admin (sessão + hash de senha).
-- [ ] Proteção das rotas `/admin/*` e das server actions.
-- [ ] Formulário de configuração do bolão (título, concurso, data, valor, limites, PIX, regras).
-- [ ] Abrir e fechar inscrições.
-- [ ] Logout e troca de senha.
-- [ ] Componentes de UI base (shadcn/ui ou equivalentes).
+- [x] Autenticação do admin (sessão + hash de senha).
+- [x] Proteção das rotas `/admin/*` e das server actions.
+- [x] Formulário de configuração do bolão (título, concurso, data, valor, limites, PIX, regras).
+- [x] Abrir e fechar inscrições.
+- [x] Logout.
+- [ ] Troca de senha pelo painel.
+- [x] Componentes de UI base (Button, Input, Textarea, Field) — shadcn/ui não adotado.
 
-**Pronto quando:** o admin entra, configura o bolão e abre as inscrições.
+**Pronto quando:** o admin entra, configura o bolão e abre as inscrições. ✅
 
 ### F3 — Inscrição e dezenas
 
@@ -178,6 +190,8 @@
 | 2026-12-11 | Desenvolvimento local primeiro |
 | 2026-12-11 | SQLite local no desenvolvimento; PostgreSQL em produção |
 | 2026-12-11 | Prisma 7 com driver adapter `better-sqlite3` |
+| 2026-12-11 | Sessão do admin em cookie HttpOnly assinado (HMAC) + bcrypt |
+| 2026-12-11 | UI própria com Tailwind em vez de shadcn/ui |
 
 ## Pontos em aberto
 
@@ -189,4 +203,4 @@
 
 ## Próxima tarefa
 
-**F2:** autenticação do admin, proteção de rotas e configuração do bolão.
+**F3:** formulário público de inscrição com nome, dezenas e token de acesso, além do painel agregado de dezenas.
